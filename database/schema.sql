@@ -1,0 +1,20 @@
+CREATE DATABASE IF NOT EXISTS cv_builder;
+USE cv_builder;
+
+CREATE TABLE IF NOT EXISTS resumes (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  full_name VARCHAR(120) NOT NULL,
+  job_title VARCHAR(160) DEFAULT '',
+  email VARCHAR(160) DEFAULT '',
+  phone VARCHAR(40) DEFAULT '',
+  location VARCHAR(180) DEFAULT '',
+  website VARCHAR(255) DEFAULT '',
+  summary TEXT,
+  skills JSON,
+  education JSON,
+  experience JSON,
+  projects JSON,
+  template VARCHAR(30) DEFAULT 'classic',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
